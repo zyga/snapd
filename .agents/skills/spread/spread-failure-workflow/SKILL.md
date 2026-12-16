@@ -1,6 +1,6 @@
 ---
 name: spread-failure-workflow
-description: Run, reproduce, diagnose, fix, and verify a failing snapd Spread test end to end. Use when given a BACKEND:SYSTEM:TEST_PATH and optionally GitHub Actions job URL(s).
+description: Run, reproduce, diagnose, fix, and verify ONE failing snapd Spread test end to end. Use when given a BACKEND:SYSTEM:TEST_PATH and optionally GitHub Actions job URL(s); to find which tests fail across many PRs and nightlies, use spread-systemic-failure-scan first.
 argument-hint: "BACKEND:SYSTEM:TEST_PATH [GitHub job URL(s)]"
 metadata:
   project: snapd

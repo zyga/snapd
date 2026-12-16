@@ -17,6 +17,7 @@ Shared execution, debug-socket, and CI evidence procedures are documented in
 
 | Need | Follow |
 |---|---|
+| Survey recent PR and nightly CI runs to find which tests fail systemically and should be fixed | [`spread-systemic-failure-scan`](../spread-systemic-failure-scan/SKILL.md) |
 | Choose a suite, backend, system, or run/debug a Spread test | [`spread-runner`](../spread/spread-runner/SKILL.md) |
 | Investigate CI job evidence and reproduce a reported failure | [`spread-reproducer`](../spread/spread-reproducer/SKILL.md) |
 | Fix a confirmed defect in a Spread test or its helpers | [`spread-fixer`](../spread/spread-fixer/SKILL.md) |
@@ -32,6 +33,9 @@ For example:
 
 - "Run `tests/<suite>/<test>/task.yaml` on `<backend>` with `<system>` and
   debug any failure." The router selects `spread-runner`.
+- "Which Spread tests are failing across unrelated PRs and nightlies right
+  now?" The router selects `spread-systemic-failure-scan`, whose candidates
+  then go to `spread-failure-workflow` one test at a time.
 - "Investigate and reproduce the failure from this CI job: `<job URL>`."
   The router selects `spread-reproducer`.
 - "I confirmed the bug is in `tests/<suite>/<test>`; fix it and verify the
