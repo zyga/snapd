@@ -95,5 +95,6 @@ a naive count misses.
 - Run one local Spread invocation at a time; several agents fixing
   candidates in parallel must wait for each other.
 - A wait loop like `pgrep -f 'run-spread|qemu-system'` inside `bash -c`
-  matches its own command line and never ends. Check
-  `pgrep -x qemu-system-x86_64` and exclude your own process tree.
+  matches its own command line and never ends. Match process names instead:
+  `pgrep -x 'run-spread|spread|qemu-system-x86'`. Process names are cut to
+  15 characters, so `pgrep -x qemu-system-x86_64` never matches anything.
